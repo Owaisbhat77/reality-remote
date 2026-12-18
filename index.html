@@ -3,227 +3,996 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050510">
+<meta name="theme-color" content="#030309">
+<meta name="description" content="Reality Remote — Universe ka control panel. Gravity sandbox, black hole, time race, quantum double-slit aur reality dial.">
 <title>Reality Remote — Universe Ka Control Panel</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#050510;color:#fff;overflow:hidden}
-#stars{position:fixed;inset:0;z-index:0}
-#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#050510;transition:opacity .5s}
-#splash img{width:150px;height:150px;border-radius:34px;animation:pop 1s cubic-bezier(.2,1.6,.4,1)}
-@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
-#splash h1{letter-spacing:3px;margin:22px 0 4px;font-size:28px}
-#splash p{color:#3cd6ff;margin:0}
-#app{position:relative;z-index:1;height:100dvh;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
-header{display:flex;align-items:center;gap:12px;padding:16px 20px 6px}
-header img{width:46px;height:46px;border-radius:12px}
-header h2{margin:0;font-size:22px}
-header small{color:#3cd6ff}
-main{flex:1;overflow-y:auto;padding:8px 16px 20px}
-.screen{display:none;animation:fade .3s}
+html,body{height:100%}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#030309;color:#fff;overflow:hidden}
+#app{position:relative;height:100dvh;display:flex;flex-direction:column;max-width:560px;margin:0 auto;background:#030309;box-shadow:0 0 60px #7c6cff33}
+.screen{display:none;flex:1;position:relative;overflow:hidden;min-height:0}
 .screen.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.chip{background:#12122b;border:1px solid #ffffff33;color:#fff;border-radius:20px;padding:9px 14px;font-size:14px;cursor:pointer}
-.chip:active{background:#2a2560}
-.card{background:rgba(18,18,43,.92);border:1px solid #ffffff1f;border-radius:18px;padding:14px 16px;margin:10px 0}
-.card .row{display:flex;justify-content:space-between;align-items:center}
-.card b{font-size:15px}
-.val{font-weight:900;font-size:17px}
-input[type=range]{width:100%;height:34px;accent-color:#7c6cff;cursor:pointer}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.res{background:rgba(18,18,43,.92);border:1px solid #ffffff1f;border-radius:16px;padding:12px}
-.res small{color:#3cd6ff;font-weight:700;font-size:12px}
-.res .big{font-size:19px;font-weight:900;margin:4px 0 2px}
-.res p{margin:0;color:#ffffff99;font-size:11px}
-.scorebar{height:12px;background:#ffffff1f;border-radius:8px;overflow:hidden}
-.scorebar div{height:100%;border-radius:8px;transition:width .3s,background .3s}
-nav{display:flex;background:#0b0b20;border-top:1px solid #ffffff1a;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
-nav button{flex:1;background:none;border:none;color:#ffffff99;font-size:12px;padding:8px 2px;border-radius:14px;cursor:pointer}
-nav button .ic{display:block;font-size:22px;margin-bottom:2px}
-nav button.on{color:#fff;background:#2a2560}
-.btn{background:#7c6cff;color:#fff;border:none;border-radius:16px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;width:100%}
-.btn:active{filter:brightness(1.2)}
-.btnrow{display:flex;gap:10px}
-#slit{width:100%;height:46dvh;background:#0a0a22;border:1px solid #ffffff1f;border-radius:20px}
-.switch{display:flex;justify-content:space-between;align-items:center}
-.switch input{width:52px;height:30px;accent-color:#ff5252}
-#planet{width:180px;height:180px;border-radius:50%;margin:26px auto;background:radial-gradient(circle at 32% 30%,#b9c6ff,#5b6cff 55%,#1b1460);box-shadow:0 0 60px #7c6cff88;transition:all .25s}
+#s-explore.on{display:flex;flex-direction:column}
+canvas.stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;pointer-events:none;z-index:2}
+.spacer{flex:1}
+.title{padding:calc(16px + env(safe-area-inset-top)) 20px 6px;text-shadow:0 2px 14px #000}
+.title h1{margin:0;font-size:26px;font-weight:900;letter-spacing:.5px}
+.title p{margin:2px 0 0;font-size:13px;color:#3cd6ff;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:6px 16px}
+.chip{pointer-events:auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:30px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;backdrop-filter:blur(6px)}
+.chip:active{transform:scale(.96)}
+.chip.active{background:rgba(124,108,255,.85)}
+.bottom{padding:0 16px 14px}
+.readout{font-weight:800;font-size:14px;text-shadow:0 2px 10px #000;padding:0 4px}
+.sliderow{display:flex;align-items:center;gap:10px;padding:2px 4px;pointer-events:auto}
+.sliderow label{font-size:13px;font-weight:700;color:rgba(255,255,255,.85);white-space:nowrap;text-shadow:0 2px 8px #000}
+.sliderow .val{font-weight:900;white-space:nowrap;text-shadow:0 2px 8px #000}
+input[type=range]{flex:1;width:100%;height:36px;accent-color:#7c6cff;cursor:pointer;pointer-events:auto;margin:0}
+.btn{pointer-events:auto;border:none;border-radius:16px;padding:15px 18px;font-size:15px;font-weight:900;cursor:pointer;font-family:inherit;color:#fff}
+.btn:active{filter:brightness(1.25);transform:scale(.98)}
+.btnrow{display:flex;gap:10px;align-items:center}
+.btnrow .btn{flex:1}
+nav{display:flex;background:#0a0a1e;border-top:1px solid rgba(255,255,255,.12);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;background:none;border:none;color:rgba(255,255,255,.6);font-size:11px;font-weight:700;padding:7px 2px;border-radius:16px;cursor:pointer;font-family:inherit}
+nav button .ic{display:block;font-size:21px;margin-bottom:2px;line-height:1.15}
+nav button.on{color:#fff;background:rgba(124,108,255,.35)}
+/* explore */
+.explore-head{position:relative;z-index:2;background:transparent}
+.subwrap{flex:1;position:relative;min-height:0}
+.sub{display:none;position:absolute;inset:0}
+.sub.on{display:block}
 .center{text-align:center}
-.sharecard{margin:14px 0;padding:24px;border-radius:24px;background:linear-gradient(135deg,#241b6e,#0b0b2e 55%,#3a1450);border:1.5px solid #7c6cff99;text-align:center}
-.sharecard img{width:104px;height:104px;border-radius:26px}
-.sharecard .row{display:flex;justify-content:space-between;padding:5px 4px;color:#ffffffb3}
-.sharecard .row b{color:#fff}
-.note{color:#ffffff73;font-size:12px;line-height:1.5}
-#installBtn{display:none;margin:10px 0;background:#ffbe3c;color:#111}
+.big-name{font-size:27px;font-weight:900;text-shadow:0 2px 14px #000}
+.sub-fact{color:#3cd6ff;font-weight:700;font-size:14px;text-shadow:0 2px 10px #000;margin-top:2px}
+.scale-ends{display:flex;justify-content:space-between;color:rgba(255,255,255,.6);font-size:13px;padding:0 4px}
+.status{color:#ffbe3c;font-weight:800;text-align:center;text-shadow:0 2px 10px #000;margin-bottom:10px;font-size:14px}
+/* splash */
+#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 42%,#241b6e 0,#0b0b2e 45%,#030309 75%);transition:opacity .5s;text-align:center;padding:20px}
+#splash img{width:150px;height:150px;border-radius:34px;box-shadow:0 0 70px #7c6cff99;animation:pop 1s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+#splash h1{letter-spacing:4px;margin:24px 0 4px;font-size:27px;font-weight:900}
+#splash p{color:#3cd6ff;margin:0;font-size:15px}
+/* pro sheet */
+#sheetWrap{position:fixed;inset:0;z-index:40;display:none}
+#sheetWrap.on{display:block}
+#sheetBg{position:absolute;inset:0;background:rgba(0,0,0,.62)}
+#sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;background:#12122e;border-radius:26px 26px 0 0;padding:24px 24px calc(24px + env(safe-area-inset-bottom));text-align:center;animation:up .32s cubic-bezier(.2,1.2,.4,1);border-top:1px solid rgba(255,255,255,.16)}
+@keyframes up{from{transform:translate(-50%,60px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+#sheet h2{margin:0 0 12px;font-size:23px;font-weight:900}
+#sheet .feats{color:rgba(255,255,255,.75);font-size:15px;line-height:1.6;text-align:left;display:inline-block;margin:0 auto}
+#sheet .probtn{background:#ffbe3c;color:#000;border:none;border-radius:16px;padding:15px 30px;font-size:15px;font-weight:900;cursor:pointer;font-family:inherit;margin-top:18px;width:100%}
+#sheet .note{color:rgba(255,255,255,.42);font-size:12px;margin:10px 0 0}
 </style>
 </head>
 <body>
-<canvas id="stars"></canvas>
 <div id="splash"><img src="icon-512.png" alt=""><h1>REALITY REMOTE</h1><p>Universe ka control panel</p></div>
+
 <div id="app">
-  <header><img src="icon-192.png" alt=""><div><h2 id="hTitle">Reality Remote</h2><small id="hSub">Slider ghumao, universe badlo</small></div></header>
-  <main>
-    <!-- REMOTE -->
-    <section class="screen on" id="s-remote">
+  <!-- 1. UNIVERSE / HOME -->
+  <section class="screen on" id="s-home">
+    <canvas class="stage" id="cv-home"></canvas>
+    <div class="overlay">
+      <div class="title"><h1>Reality Remote</h1><p>Universe tumhare haath mein hai</p></div>
+      <div class="spacer"></div>
+      <div class="chips" style="padding-bottom:14px">
+        <button class="chip" data-go="1">🪐 Gravity Sandbox</button>
+        <button class="chip" data-go="2">🕳️ Black Hole</button>
+        <button class="chip" data-go="3">⏳ Time Race</button>
+        <button class="chip" data-go="4">⚛️ Quantum + Scale</button>
+        <button class="chip" id="installBtn" style="display:none;background:rgba(255,190,60,.9);color:#111">📲 App Install Karo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. GRAVITY SANDBOX -->
+  <section class="screen" id="s-gravity">
+    <canvas class="stage" id="cv-gravity"></canvas>
+    <div class="overlay">
+      <div class="title"><h1>Gravity Sandbox</h1><p>Drag karke planet phenko — asli N-body gravity</p></div>
       <div class="chips">
-        <button class="chip" onclick="preset(0,1,0,1)">🌍 Normal Reality</button>
-        <button class="chip" onclick="preset(0.99,1,0,1)">🚀 0.99c Trip</button>
-        <button class="chip" onclick="preset(0.01,1,24,1)">⚛️ Quantum Duniya</button>
-        <button class="chip" onclick="preset(0,10,0,1)">🪐 10× Gravity</button>
-        <button class="chip" onclick="preset(0.5,1,0,0.1)">🐌 Slow Light</button>
+        <button class="chip" data-preset="solar">☀️ Solar System</button>
+        <button class="chip" data-preset="binary">⭐ Binary Stars</button>
+        <button class="chip" data-preset="galaxy">🌌 Galaxy</button>
+        <button class="chip" id="sbPause">⏸️ Roko</button>
+        <button class="chip" id="sbClear">🧹 Saaf</button>
       </div>
-      <button class="btn" id="installBtn">📲 App Install Karo (Home Screen par)</button>
-      <div class="card"><div class="row"><b>🚀 Tumhari Speed</b><span class="val" id="vBeta" style="color:#7c6cff"></span></div>
-        <input type="range" id="beta" min="0" max="0.999" step="0.001" value="0"></div>
-      <div class="card"><div class="row"><b>🪐 Gravity (G)</b><span class="val" id="vG" style="color:#ffbe3c"></span></div>
-        <input type="range" id="g" min="-2" max="3" step="0.01" value="0"></div>
-      <div class="card"><div class="row"><b>⚛️ Planck Constant (h)</b><span class="val" id="vH" style="color:#3cd6ff"></span></div>
-        <input type="range" id="h" min="0" max="35" step="1" value="0"></div>
-      <div class="card"><div class="row"><b>💡 Light ki Speed (c)</b><span class="val" id="vC" style="color:#ff6c9c"></span></div>
-        <input type="range" id="c" min="-2" max="2" step="0.01" value="0"></div>
-      <div class="row" style="display:flex;justify-content:space-between;margin:14px 2px 6px">
-        <b>Reality Score</b><b id="scoreTxt" style="color:#ffbe3c"></b></div>
-      <div class="scorebar"><div id="scoreBar"></div></div>
-      <div class="grid" id="results"></div>
-      <p class="note">Note: extreme settings par asli physics toot jaati hai — ye app asli formulas (γ=1/√(1−β²), λ=h/mv, 2GM/c², E=mc²) se hisaab lagata hai, lekin 10³⁵× Planck jaisi duniya me atoms hi nahi bante.</p>
-    </section>
-    <!-- DOUBLE SLIT -->
-    <section class="screen" id="s-slit">
-      <canvas id="slit"></canvas>
-      <p class="center" id="slitTxt" style="color:#ffbe3c;font-weight:700">Photon fire karo — screen par pattern banega</p>
-      <div class="btnrow">
-        <button class="btn" onclick="fire(100)">🔫 100 Photons</button>
-        <button class="btn" onclick="fire(1000)">💥 1000 Photons</button>
-        <button class="btn" style="flex:0 0 56px" onclick="hits=[];drawSlit()">↻</button>
+      <div class="spacer"></div>
+      <div class="bottom">
+        <div class="sliderow">
+          <label for="sbMass">Planet ka size</label>
+          <input type="range" id="sbMass" min="5" max="500" step="1" value="60" style="accent-color:#ffbe3c">
+          <span class="val" id="sbCount" style="color:#3cd6ff">0 bodies</span>
+        </div>
       </div>
-      <div class="card switch" style="margin-top:12px">
-        <div><b>👁️ Which-path detector</b><div class="note">ON karo aur dekho quantum magic gayab</div></div>
-        <input type="checkbox" id="detector" onchange="hits=[];drawSlit()">
+    </div>
+  </section>
+
+  <!-- 3. BLACK HOLE -->
+  <section class="screen" id="s-blackhole">
+    <canvas class="stage" id="cv-blackhole"></canvas>
+    <div class="overlay">
+      <div class="title"><h1>Black Hole</h1><p>Accretion disk — matter gir raha hai, roshni bhi nahi bachti</p></div>
+      <div class="spacer"></div>
+      <div class="bottom">
+        <div class="readout" id="bhReadout" style="margin-bottom:10px"></div>
+        <div class="btnrow">
+          <button class="btn" id="bhFeed" style="background:#ff6c9c">🍽️ Matter Khilao</button>
+          <button class="chip" id="bhReset">Reset</button>
+        </div>
       </div>
-    </section>
-    <!-- SCALE -->
-    <section class="screen" id="s-scale">
-      <div id="planet"></div>
-      <div class="center"><h2 id="stopName" style="margin:4px"></h2>
-      <p id="stopFact" style="color:#3cd6ff"></p>
-      <p class="note" id="stopSize"></p></div>
-      <div style="display:flex;justify-content:space-between;color:#ffffffb3"><span>⚛️ Chhota</span><span>Bada 🌌</span></div>
-      <input type="range" id="scale" min="-35" max="27" step="0.05" value="0.24">
-    </section>
-    <!-- SHARE -->
-    <section class="screen" id="s-share">
-      <div class="sharecard">
-        <img src="icon-512.png" alt="">
-        <h2 style="letter-spacing:2px">MERI REALITY</h2>
-        <div id="shareRows"></div>
-        <hr style="border-color:#ffffff33">
-        <p id="shareLine" style="color:#ffbe3c;font-weight:700"></p>
-        <p class="note">Reality Remote — Universe ka control panel</p>
+    </div>
+  </section>
+
+  <!-- 4. TIME RACE -->
+  <section class="screen" id="s-time">
+    <canvas class="stage" id="cv-time"></canvas>
+    <div class="overlay">
+      <div class="title"><h1>Time Race</h1><p>Ship tez = time slow. Einstein ka kamaal, live dekho</p></div>
+      <div class="spacer"></div>
+      <div class="bottom">
+        <div class="readout" style="display:flex;justify-content:space-between;margin-bottom:2px">
+          <span id="trSpeed"></span><span id="trGamma" style="color:#ffbe3c;font-weight:900"></span>
+        </div>
+        <div class="sliderow"><input type="range" id="trBeta" min="0" max="0.999" step="0.001" value="0.9" style="accent-color:#3cd6ff" aria-label="Ship speed"></div>
+        <div class="chips" style="padding:4px 0 0">
+          <button class="chip" id="trReset">Reset umar</button>
+          <button class="chip" data-pro>🔒 Pro: Big Bang Time Machine</button>
+        </div>
       </div>
-      <button class="btn" onclick="copyCaption()">📋 Caption Copy Karo</button>
-      <p class="note center" style="margin-top:14px">Remote tab me apni crazy reality banao, yahan card ready milega. Screenshot + caption = viral loop 🌌</p>
-    </section>
-  </main>
+    </div>
+  </section>
+
+  <!-- 5. EXPLORE -->
+  <section class="screen" id="s-explore">
+    <div class="explore-head">
+      <div class="title"><h1>Explore</h1><p>Quantum, scale aur reality ke dial</p></div>
+      <div class="chips">
+        <button class="chip segbtn active" data-seg="0">🌊 Double-Slit</button>
+        <button class="chip segbtn" data-seg="1">🔭 Scale Zoom</button>
+        <button class="chip segbtn" data-seg="2">🎛️ Reality Dial</button>
+      </div>
+    </div>
+    <div class="subwrap">
+      <!-- 5a DOUBLE SLIT -->
+      <div class="sub on" id="sub-slit">
+        <canvas class="stage" id="cv-slit"></canvas>
+        <div class="overlay"><div class="spacer"></div>
+          <div class="bottom">
+            <div class="status" id="slitStatus">Photon chalao — wave hai ya particle?</div>
+            <div class="btnrow">
+              <button class="btn" id="slitFire" style="background:#7c6cff">🔫 Photons Chalao</button>
+              <button class="chip" id="slitDetector">👁️ Detector OFF</button>
+              <button class="chip" id="slitClear" aria-label="Saaf karo">🧹</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- 5b SCALE ZOOM -->
+      <div class="sub" id="sub-scale">
+        <canvas class="stage" id="cv-scale"></canvas>
+        <div class="overlay"><div class="spacer"></div>
+          <div class="bottom center">
+            <div class="big-name" id="scaleName"></div>
+            <div class="sub-fact" id="scaleFact"></div>
+            <div class="sliderow"><input type="range" id="scaleSlider" min="-35" max="27" step="0.05" value="0.24" style="accent-color:#ffbe3c" aria-label="Scale zoom"></div>
+            <div class="scale-ends"><span>⚛️ Chhota</span><span>Bada 🌌</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- 5c REALITY DIAL -->
+      <div class="sub" id="sub-dial">
+        <canvas class="stage" id="cv-dial"></canvas>
+        <div class="overlay"><div class="spacer"></div>
+          <div class="bottom">
+            <div class="readout center" id="dialReadout" style="font-size:13px;margin-bottom:4px"></div>
+            <div class="sliderow"><label style="width:118px">⚛️ Planck (h)</label>
+              <input type="range" id="dialH" min="0" max="35" step="1" value="0" style="accent-color:#3cd6ff">
+              <span class="val" id="dialHVal" style="color:#3cd6ff;width:52px;text-align:right"></span></div>
+            <div class="sliderow"><label style="width:118px">🪐 Gravity (G)</label>
+              <input type="range" id="dialG" min="-2" max="3" step="0.01" value="0" style="accent-color:#ffbe3c">
+              <span class="val" id="dialGVal" style="color:#ffbe3c;width:52px;text-align:right"></span></div>
+            <div class="sliderow"><label style="width:118px">💡 Light speed (c)</label>
+              <input type="range" id="dialC" min="-2" max="2" step="0.01" value="0" style="accent-color:#ff6c9c">
+              <span class="val" id="dialCVal" style="color:#ff6c9c;width:52px;text-align:right"></span></div>
+            <div class="chips" style="padding:4px 0 0;justify-content:center">
+              <button class="chip" id="dialReset">🌍 Asli Reality</button>
+              <button class="chip" data-pro>🔒 Pro: Supernova</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <nav id="nav">
-    <button class="on" data-s="remote" data-t="Reality Remote" data-sub="Slider ghumao, universe badlo"><span class="ic">🎛️</span>Remote</button>
-    <button data-s="slit" data-t="Double-Slit Playground" data-sub="Photon wave hai ya particle?"><span class="ic">🌊</span>Double-Slit</button>
-    <button data-s="scale" data-t="Scale Zoom" data-sub="Planck length se poora universe"><span class="ic">🔭</span>Scale Zoom</button>
-    <button data-s="share" data-t="Share Card" data-sub="Apni reality duniya ko dikhao"><span class="ic">📤</span>Share</button>
+    <button class="on" data-tab="0"><span class="ic">🌍</span>Universe</button>
+    <button data-tab="1"><span class="ic">🌀</span>Gravity</button>
+    <button data-tab="2"><span class="ic">🕳️</span>Black Hole</button>
+    <button data-tab="3"><span class="ic">⏳</span>Time</button>
+    <button data-tab="4"><span class="ic">🧭</span>Explore</button>
   </nav>
 </div>
+
+<!-- PRO PAYWALL -->
+<div id="sheetWrap">
+  <div id="sheetBg"></div>
+  <div id="sheet" role="dialog" aria-label="Reality Remote Pro">
+    <h2>👑 Reality Remote Pro</h2>
+    <div class="feats">💥 Supernova + Galaxy Collision presets<br>🪐 500-body mega sandbox<br>⏳ Big Bang Time Machine<br>📸 4K share cards • No ads</div>
+    <button class="probtn" id="proBtn">Pro — ₹149/month • jald aa raha hai</button>
+    <p class="note">Free version mein saare 5 labs poori tarah khule hain. Koi zabardasti nahi.</p>
+  </div>
+</div>
+
 <script>
-const $=id=>document.getElementById(id);
-const fmt=(v,d=1)=>!isFinite(v)?'∞':(v!==0&&(Math.abs(v)>=1e6||Math.abs(v)<0.001)?v.toExponential(1):v.toFixed(d));
-// stars
-const sc=$('stars'),sx=sc.getContext('2d');let stars=[];
-function sizeStars(){sc.width=innerWidth;sc.height=innerHeight;stars=Array.from({length:170},()=>({x:Math.random()*sc.width,y:Math.random()*sc.height,r:Math.random()*1.6+.4,p:Math.random()*6.28,s:.1+Math.random()*.3}))}
-sizeStars();addEventListener('resize',sizeStars);
-(function loop(t){sx.clearRect(0,0,sc.width,sc.height);for(const s of stars){s.y+=s.s;if(s.y>sc.height)s.y=0;sx.globalAlpha=.35+.6*Math.abs(Math.sin(t/900+s.p));sx.fillStyle='#fff';sx.beginPath();sx.arc(s.x,s.y,s.r,0,7);sx.fill()}requestAnimationFrame(loop)})(0);
-setTimeout(()=>{const s=$('splash');s.style.opacity=0;setTimeout(()=>s.remove(),550)},1700);
-// nav
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-  document.querySelectorAll('.screen').forEach(x=>x.classList.remove('on'));
-  $('s-'+b.dataset.s).classList.add('on');$('hTitle').textContent=b.dataset.t;$('hSub').textContent=b.dataset.sub;
-  if(b.dataset.s==='slit')drawSlit(); if(b.dataset.s==='share')renderShare();
+'use strict';
+const $ = id => document.getElementById(id);
+const TAU = Math.PI * 2;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, f) => a + (b - a) * f;
+function mulberry(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; let z = Math.imul(seed ^ seed >>> 15, 1 | seed); z = z + Math.imul(z ^ z >>> 7, 61 | z) ^ z; return ((z ^ z >>> 14) >>> 0) / 4294967296; }; }
+const _rgbCache = {};
+function rgb(hex){ if(!_rgbCache[hex]){ const n = parseInt(hex.slice(1), 16); _rgbCache[hex] = [n >> 16 & 255, n >> 8 & 255, n & 255]; } return _rgbCache[hex]; }
+function rgba(hex, a){ const c = rgb(hex); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+function mix(hexA, hexB, f, a){ const A = rgb(hexA), B = rgb(hexB); return 'rgba(' + Math.round(lerp(A[0],B[0],f)) + ',' + Math.round(lerp(A[1],B[1],f)) + ',' + Math.round(lerp(A[2],B[2],f)) + ',' + (a === undefined ? 1 : a) + ')'; }
+function circle(ctx, x, y, r, fill){ ctx.beginPath(); ctx.arc(x, y, Math.max(0.1, r), 0, TAU); ctx.fillStyle = fill; ctx.fill(); }
+function fit(cv){
+  const r = cv.getBoundingClientRect();
+  const d = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+  if(cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)){ cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+  return { ctx: ctx, w: w, h: h };
+}
+
+/* ---------- shared space background (nebula + layered twinkling stars + shooting star) ---------- */
+const starLayers = [[90, 11, 0.3], [60, 23, 0.6], [34, 37, 1.0]].map(function(cfg){
+  const rnd = mulberry(cfg[1] * 1000 + 7);
+  const pts = [];
+  for(let i = 0; i < cfg[0]; i++) pts.push({ x: rnd(), y: rnd(), tw: rnd() * TAU });
+  return { pts: pts, depth: cfg[2] };
 });
-// physics
-function state(){return{beta:+$('beta').value,g:10**+$('g').value,hExp:+$('h').value,cM:10**+$('c').value}}
-function preset(beta,g,hExp,cM){$('beta').value=beta;$('g').value=Math.log10(g);$('h').value=hExp;$('c').value=Math.log10(cM);render()}
-function render(){
-  const{beta,g,hExp,cM}=state(),gamma=1/Math.sqrt(1-beta*beta),c=299792458*cM;
-  $('vBeta').textContent=fmt(beta,3)+'c';$('vG').textContent=fmt(g)+'×';
-  $('vH').textContent='10^'+hExp+'×';$('vC').textContent=fmt(cM,2)+'×';
-  const ship=beta===0?Infinity:4.246/beta/gamma,earth=beta===0?Infinity:4.246/beta;
-  const lambda=beta===0?null:6.626e-34*(10**hExp)/(70*beta*c);
-  const score=Math.max(0,Math.min(100,100-(Math.log(gamma)*14+Math.abs(Math.log10(g))*18+Math.abs(hExp)*2.2+Math.abs(Math.log10(cM))*22)));
-  $('scoreTxt').textContent=Math.round(score)+'/100';
-  const bar=$('scoreBar');bar.style.width=score+'%';bar.style.background=score>60?'#69f0ae':score>30?'#ffbe3c':'#ff5252';
-  const R=[
-    ['⏳ Time Dilation','γ = '+fmt(gamma,2),'Ship ke 10 saal = Earth ke '+fmt(10*gamma)+' saal'],
-    ['🌌 Proxima Trip (4.246 ly)',beta===0?'Ruke hue ho':fmt(ship)+' saal (ship)','Earth par '+fmt(earth)+' saal beetenge'],
-    ['⚖️ Tumhara Weight',fmt(70*g,0)+' kg','70 kg wala insaan is gravity me'],
-    ['🦘 Jump Height',fmt(0.5/g,2)+' m','Normal jump ~0.5 m hota hai'],
-    ['🕳️ Earth = Black Hole?',fmt(8.87*g/(cM*cM),2)+' mm','Earth ko itna dabao to black hole (2GM/c²)'],
-    ['🌊 Tumhari Wavelength',lambda===null?'—':lambda.toExponential(1)+' m','de Broglie λ = h/mv'],
-    ['⚛️ Atom ka Size',(10**hExp).toExponential(0)+'×','Bohr radius ~ h ke saath badhta hai (approx)'],
-    ['💥 1 Gram = Energy',fmt(0.001*c*c/6.3e13,2)+'× Hiroshima','E = mc², 1 gram matter se']];
-  $('results').innerHTML=R.map(r=>`<div class="res"><small>${r[0]}</small><div class="big">${r[1]}</div><p>${r[2]}</p></div>`).join('');
+const nebulae = [
+  [0.18, 0.22, 0.55, '#2A1B6E'], [0.85, 0.30, 0.48, '#0B3A5E'],
+  [0.55, 0.85, 0.60, '#3A1450'], [0.90, 0.88, 0.38, '#123A2E']
+];
+function paintSpace(ctx, w, h, t, nebula){
+  ctx.fillStyle = '#030309';
+  ctx.fillRect(0, 0, w, h);
+  if(nebula !== false){
+    for(const n of nebulae){
+      const cx = n[0] * w, cy = n[1] * h, rad = n[2] * w;
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+      g.addColorStop(0, rgba(n[3], 0.55));
+      g.addColorStop(1, rgba(n[3], 0));
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(cx, cy, rad, 0, TAU); ctx.fill();
+    }
+  }
+  for(const layer of starLayers){
+    for(const p of layer.pts){
+      const drift = (p.y + t * 0.004 * layer.depth) % 1;
+      const a = (0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 1.6 + p.tw))) * (0.35 + 0.65 * layer.depth);
+      circle(ctx, p.x * w, drift * h, 0.6 + layer.depth * 1.1, 'rgba(255,255,255,' + a.toFixed(3) + ')');
+    }
+  }
+  const cycle = (t % 7) / 7;
+  if(cycle < 0.09){
+    const f = cycle / 0.09;
+    const hx = w * (0.15 + 0.6 * f), hy = h * (0.10 + 0.22 * f);
+    ctx.strokeStyle = 'rgba(255,255,255,' + (0.8 * (1 - f)).toFixed(3) + ')';
+    ctx.lineWidth = 2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(hx - 70, hy - 26); ctx.lineTo(hx, hy); ctx.stroke();
+    circle(ctx, hx, hy, 2.4, '#ffffff');
+  }
 }
-['beta','g','h','c'].forEach(id=>$(id).addEventListener('input',render));render();
-// double slit
-let hits=[],pending=0,timer=null;
-function sample(){
-  if($('detector').checked){const c=Math.random()<.5?-.32:.32;return Math.max(-1,Math.min(1,c+(Math.random()+Math.random()-1)*.16))}
-  while(true){const y=Math.random()*2-1;if(Math.random()<Math.cos(y*9)**2*Math.exp(-y*y*1.6))return y}
+function glowOrb(ctx, x, y, r, core, edge){
+  let g = ctx.createRadialGradient(x, y, 0, x, y, r * 2.6);
+  g.addColorStop(0, rgba(edge, 0.45));
+  g.addColorStop(1, rgba(edge, 0));
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(x, y, r * 2.6, 0, TAU); ctx.fill();
+  g = ctx.createRadialGradient(x - r * 0.45, y - r * 0.45, r * 0.1, x, y, r);
+  g.addColorStop(0, '#ffffff');
+  g.addColorStop(0.45, core);
+  g.addColorStop(1, edge);
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
 }
-function fire(n){pending+=n;if(timer)return;timer=setInterval(()=>{const b=Math.min(14,pending);for(let i=0;i<b;i++)hits.push(sample());pending-=b;drawSlit();if(pending<=0){clearInterval(timer);timer=null}},30)}
-function drawSlit(){
-  const cv=$('slit'),ctx=cv.getContext('2d');
-  cv.width=cv.clientWidth*2;cv.height=cv.clientHeight*2;ctx.scale(2,2);
-  const W=cv.clientWidth,H=cv.clientHeight,cy=H/2,wallX=W*.42,screenX=W*.88;
-  ctx.fillStyle='#3a3a6e';
-  [[0,cy-H*.20],[cy-H*.11,cy+H*.11],[cy+H*.20,H]].forEach(s=>ctx.fillRect(wallX-4,s[0],8,s[1]-s[0]));
-  ctx.fillStyle='#ffbe3c33';ctx.beginPath();ctx.arc(W*.10,cy,20,0,7);ctx.fill();
-  ctx.fillStyle='#ffbe3c';ctx.beginPath();ctx.arc(W*.10,cy,9,0,7);ctx.fill();
-  ctx.fillStyle='#2a2a55';ctx.fillRect(screenX,8,5,H-16);
-  ctx.fillStyle='#3cd6ff';
-  for(const y of hits){ctx.beginPath();ctx.arc(screenX-4,cy+y*H*.46,1.7,0,7);ctx.fill()}
-  if($('detector').checked){ctx.fillStyle='#ff5252';[cy-H*.155,cy+H*.155].forEach(y=>{ctx.beginPath();ctx.arc(wallX+16,y,6,0,7);ctx.fill()})}
-  $('slitTxt').textContent=hits.length===0?'Photon fire karo — screen par pattern banega':
-    hits.length+' photons screen par — '+($('detector').checked?'detector ON: stripes GAYAB, sirf 2 blobs!':'stripes ban rahi hain! Wave jaisa behaviour');
+
+/* ---------- 1. UNIVERSE: living solar system ---------- */
+const PLANETS = [
+  [0.16, 5.0, 0.90, '#B8A89A', '#6E5F52'],
+  [0.23, 9.0, 0.66, '#FFC98A', '#B96A28'],
+  [0.31, 9.5, 0.52, '#6CB8FF', '#1B4E9E'],
+  [0.40, 7.0, 0.42, '#FF9A6C', '#9E3A1B'],
+  [0.55, 20.0, 0.26, '#FFD9A8', '#9E6A3A'],
+  [0.72, 16.0, 0.20, '#F2E2B8', '#8A7A4A'],
+  [0.86, 11.0, 0.15, '#9AE8FF', '#2A6E8A'],
+  [0.97, 10.0, 0.12, '#7C9CFF', '#243A8A']
+];
+const belt = [];
+(function(){ const rnd = mulberry(9900); for(let i = 0; i < 130; i++) belt.push({ a: rnd() * TAU, r: 0.46 + rnd() * 0.05 }); })();
+function drawHome(t){
+  const s = fit($('cv-home')), ctx = s.ctx, w = s.w, h = s.h;
+  paintSpace(ctx, w, h, t);
+  const cx = w / 2, cy = h * 0.46, maxR = w * 0.47;
+  glowOrb(ctx, cx, cy, 30 + 2 * Math.sin(t * 2), '#FFD76C', '#FF8A3C');
+  for(let i = 0; i < PLANETS.length; i++){
+    const p = PLANETS[i];
+    const orbitR = p[0] * maxR / 0.97;
+    const speed = p[2] * 0.55;
+    const ang = t * speed + i * 2.4;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, orbitR, orbitR * 0.92, 0, 0, TAU);
+    ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 1; ctx.stroke();
+    for(let k = 1; k <= 22; k++){
+      const a = ang - k * 0.035 * speed * 3;
+      circle(ctx, cx + Math.cos(a) * orbitR, cy + Math.sin(a) * orbitR * 0.92,
+        p[1] * (1 - k / 26) * 0.55, rgba(p[3], 0.20 * (1 - k / 22)));
+    }
+    const px = cx + Math.cos(ang) * orbitR, py = cy + Math.sin(ang) * orbitR * 0.92;
+    glowOrb(ctx, px, py, p[1], p[3], p[4]);
+    if(i === 5){ // Saturn ring
+      ctx.save(); ctx.translate(px, py); ctx.rotate(-0.4);
+      ctx.beginPath(); ctx.ellipse(0, 0, 26, 7.5, 0, 0, TAU);
+      ctx.strokeStyle = rgba('#FFBE3C', 0.85); ctx.lineWidth = 3.5; ctx.stroke();
+      ctx.restore();
+    }
+    if(i === 2){ // Earth ka Moon
+      circle(ctx, px + Math.cos(t * 3.4) * 17, py + Math.sin(t * 3.4) * 17, 2.6, 'rgba(255,255,255,0.7)');
+    }
+  }
+  for(const b of belt){
+    const a = b.a + t * 0.05, r = maxR * b.r;
+    circle(ctx, cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.92, 1.1, 'rgba(255,255,255,0.35)');
+  }
 }
-// scale
-const stops=[['Planck Length',-35,'Sabse chhoti meaningful lambai: 1.6×10⁻³⁵ m'],['Proton',-15,'Atom ke nucleus ka ek hissa, ~10⁻¹⁵ m'],['Hydrogen Atom',-10,'~10⁻¹⁰ m — tum isse 10 arab guna bade ho'],['DNA ki Chaudai',-9,'2 nanometer — zindagi ka code'],['Virus',-7,'~100 nanometer, baal se 1000× patla'],['Bacteria',-6,'1 micrometer — ek cell ki duniya'],['Baal ki Chaudai',-4,'~0.1 mm'],['Cheenti',-2,'~5 mm'],['Insaan',0.24,'1.7 m — tum yahan ho!'],['Eiffel Tower',2.5,'330 m'],['Mount Everest',3.95,'8.8 km'],['Earth ka Diameter',7.1,'12,742 km'],['Suraj ka Diameter',9.14,'13.9 lakh km'],['Earth–Suraj Doori',11.17,'1 AU = 15 crore km'],['Solar System',13.2,'Neptune tak ~30 AU'],['Proxima Centauri',16.6,'Sabse paas taara, 4.246 light-year'],['Milky Way',21,'1 lakh light-year chaudi galaxy'],['Observable Universe',26.9,'93 arab light-year — sab kuch']];
-function renderScale(){
-  const v=+$('scale').value;let n=stops[0];
-  for(const s of stops)if(Math.abs(s[1]-v)<Math.abs(n[1]-v))n=s;
-  $('stopName').textContent=n[0];$('stopFact').textContent=n[2];
-  $('stopSize').textContent='Size ≈ 10^'+v.toFixed(1)+' metre';
-  const f=Math.max(.12,Math.min(1,((v-n[1])+1.5)/3)),sz=60+180*f;
-  $('planet').style.width=sz+'px';$('planet').style.height=sz+'px';
+
+
+/* ---------- 2. GRAVITY SANDBOX: real N-body ---------- */
+const SB_G = 900;
+const BODY_PALETTE = [
+  ['#6CB8FF', '#1B4E9E'], ['#FF9A6C', '#9E3A1B'], ['#9AE8FF', '#2A6E8A'],
+  ['#FFD9A8', '#9E6A3A'], ['#B9FFC9', '#2A8A4E'], ['#FF9AD5', '#8A2A6E'],
+  ['#FFFFFF', '#8A93B8']
+];
+const sb = { bodies: [], sparks: [], paused: false, spawnMass: 60, colorIdx: 0,
+             dragStart: null, dragNow: null, w: 0, h: 0, acc: 0, started: false };
+function bodyRadius(mass){ return 3 + Math.pow(mass, 0.42) * 2.2; }
+function makeBody(x, y, vx, vy, mass, color, edge){
+  return { x: x, y: y, vx: vx, vy: vy, mass: mass, radius: bodyRadius(mass),
+           color: color, edge: edge, trail: [] };
 }
-$('scale').addEventListener('input',renderScale);renderScale();
-// share
-function renderShare(){
-  const{beta,g,hExp,cM}=state(),gamma=1/Math.sqrt(1-beta*beta);
-  $('shareRows').innerHTML=[['🚀 Speed',fmt(beta,3)+'c'],['🪐 Gravity',fmt(g)+'×'],['⚛️ Planck','10^'+hExp+'×'],['💡 Light Speed',fmt(cM,2)+'×']]
-    .map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
-  $('shareLine').textContent='Ship ke 10 saal = Earth ke '+fmt(10*gamma)+' saal';
+function sbPreset(name){
+  const w = sb.w || Math.min(window.innerWidth, 560);
+  const h = sb.h || (window.innerHeight - 68);
+  const cx = w / 2, cy = h * 0.46;
+  sb.bodies = []; sb.sparks = [];
+  if(name === 'solar'){
+    sb.bodies.push(makeBody(cx, cy, 0, 0, 900, '#FFD76C', '#FF8A3C'));
+    const rnd = mulberry(700);
+    for(let i = 0; i < 7; i++){
+      const r = 60 + i * 34, a = rnd() * TAU;
+      const v = Math.sqrt(SB_G * 900 / r);
+      const pal = BODY_PALETTE[i % BODY_PALETTE.length];
+      sb.bodies.push(makeBody(cx + Math.cos(a) * r, cy + Math.sin(a) * r,
+        -Math.sin(a) * v, Math.cos(a) * v, 12 + rnd() * 30, pal[0], pal[1]));
+    }
+  } else if(name === 'binary'){
+    for(const sgn of [-1, 1]){
+      const v = Math.sqrt(SB_G * 700 / 190) * 0.72;
+      sb.bodies.push(makeBody(cx + 95 * sgn, cy, 0, v * sgn, 700,
+        sgn < 0 ? '#FFD76C' : '#9AE8FF', sgn < 0 ? '#FF8A3C' : '#2A6E8A'));
+    }
+    for(let i = 0; i < 5; i++){
+      const r = 190 + i * 26, a = i * 1.3;
+      const v = Math.sqrt(SB_G * 1400 / r);
+      const pal = BODY_PALETTE[i % BODY_PALETTE.length];
+      sb.bodies.push(makeBody(cx + Math.cos(a) * r, cy + Math.sin(a) * r,
+        -Math.sin(a) * v, Math.cos(a) * v, 10, pal[0], pal[1]));
+    }
+  } else { // galaxy — 70 bodies + central mass
+    sb.bodies.push(makeBody(cx, cy, 0, 0, 1600, '#FFFFFF', '#8A93B8'));
+    const rnd = mulberry(300);
+    for(let i = 0; i < 70; i++){
+      const r = 30 + Math.pow(rnd(), 0.6) * 210;
+      const a = rnd() * TAU + r * 0.012;
+      const v = Math.sqrt(SB_G * 1600 / r) * (0.92 + rnd() * 0.12);
+      const pal = BODY_PALETTE[i % BODY_PALETTE.length];
+      sb.bodies.push(makeBody(cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.94,
+        -Math.sin(a) * v, Math.cos(a) * v, 2.5, pal[0], pal[1]));
+    }
+  }
+  sb.started = true;
 }
-function copyCaption(){
-  const{beta,g,hExp}=state(),gamma=1/Math.sqrt(1-beta*beta);
-  const txt=`Maine universe ke remote se reality badal di! Speed ${fmt(beta,2)}c, Gravity ${fmt(g)}x, Planck 10^${hExp}x — ship ke 10 saal = Earth ke ${fmt(10*gamma)} saal! Reality Remote app se apni reality banao 🌌 https://owaisbhat77.github.io/reality-remote/`;
-  navigator.clipboard.writeText(txt).then(()=>alert('Caption copy ho gaya! Card ka screenshot lo aur share karo 📸'));
+function sbStep(dt){
+  const bodies = sb.bodies;
+  const ax = new Array(bodies.length).fill(0), ay = new Array(bodies.length).fill(0);
+  for(let i = 0; i < bodies.length; i++){
+    for(let j = 0; j < bodies.length; j++){
+      if(i === j) continue;
+      const dx = bodies[j].x - bodies[i].x, dy = bodies[j].y - bodies[i].y;
+      const r2 = dx * dx + dy * dy + 220; // softening
+      const f = SB_G * bodies[j].mass / (r2 * Math.sqrt(r2));
+      ax[i] += dx * f; ay[i] += dy * f;
+    }
+  }
+  for(let i = 0; i < bodies.length; i++){
+    const b = bodies[i];
+    b.vx += ax[i] * dt; b.vy += ay[i] * dt;
+    b.x += b.vx * dt; b.y += b.vy * dt;
+    b.trail.push([b.x, b.y]);
+    if(b.trail.length > 46) b.trail.shift();
+  }
+  // collisions -> merge (momentum conserved) + sparks
+  for(let i = bodies.length - 1; i >= 0; i--){
+    for(let j = i - 1; j >= 0; j--){
+      const a = bodies[i], b = bodies[j];
+      if(!a || !b) continue;
+      const dx = a.x - b.x, dy = a.y - b.y;
+      if(Math.sqrt(dx * dx + dy * dy) < (a.radius + b.radius) * 0.72){
+        const big = a.mass >= b.mass ? a : b;
+        const small = a.mass >= b.mass ? b : a;
+        const total = a.mass + b.mass;
+        big.vx = (a.vx * a.mass + b.vx * b.mass) / total;
+        big.vy = (a.vy * a.mass + b.vy * b.mass) / total;
+        big.x = (a.x * a.mass + b.x * b.mass) / total;
+        big.y = (a.y * a.mass + b.y * b.mass) / total;
+        big.mass = total;
+        big.radius = bodyRadius(total);
+        for(let k = 0; k < 26; k++){
+          const ang = Math.random() * TAU, sp = 30 + Math.random() * 130;
+          sb.sparks.push({ x: big.x, y: big.y, vx: Math.cos(ang) * sp,
+                           vy: Math.sin(ang) * sp, life: 1, color: small.color });
+        }
+        bodies.splice(bodies.indexOf(small), 1);
+        break;
+      }
+    }
+  }
+  for(const sp of sb.sparks){ sp.x += sp.vx * dt; sp.y += sp.vy * dt; sp.life -= dt * 1.4; }
+  sb.sparks = sb.sparks.filter(sp => sp.life > 0);
 }
-// PWA install + service worker
-let deferred=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installBtn').style.display='block'});
-$('installBtn').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('installBtn').style.display='none'}};
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+function sbSpawn(x, y, vx, vy){
+  const pal = BODY_PALETTE[sb.colorIdx++ % BODY_PALETTE.length];
+  sb.bodies.push(makeBody(x, y, vx, vy, sb.spawnMass, pal[0], pal[1]));
+  if(sb.bodies.length > 110) sb.bodies.shift();
+}
+let sbCountShown = -1;
+function drawGravity(t, dt){
+  const s = fit($('cv-gravity')), ctx = s.ctx, w = s.w, h = s.h;
+  sb.w = w; sb.h = h;
+  if(!sb.started) sbPreset('solar');
+  if(!sb.paused && sb.bodies.length){
+    sb.acc += Math.min(dt, 0.05);
+    let n = 0;
+    while(sb.acc >= 1 / 60 && n < 3){ sbStep(1 / 60); sb.acc -= 1 / 60; n++; }
+    if(n === 3) sb.acc = 0;
+  }
+  paintSpace(ctx, w, h, t);
+  for(const b of sb.bodies){
+    for(let i = 1; i < b.trail.length; i++){
+      ctx.strokeStyle = rgba(b.color, 0.28 * i / b.trail.length);
+      ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(b.trail[i - 1][0], b.trail[i - 1][1]);
+      ctx.lineTo(b.trail[i][0], b.trail[i][1]);
+      ctx.stroke();
+    }
+  }
+  for(const b of sb.bodies) glowOrb(ctx, b.x, b.y, b.radius, b.color, b.edge);
+  for(const sp of sb.sparks) circle(ctx, sp.x, sp.y, 2.2, rgba(sp.color, clamp(sp.life, 0, 1)));
+  if(sb.dragStart && sb.dragNow){
+    glowOrb(ctx, sb.dragStart.x, sb.dragStart.y, bodyRadius(sb.spawnMass), '#FFFFFF', '#7C6CFF');
+    ctx.strokeStyle = '#FFBE3C'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(sb.dragStart.x, sb.dragStart.y);
+    ctx.lineTo(sb.dragNow.x, sb.dragNow.y); ctx.stroke();
+    circle(ctx, sb.dragNow.x, sb.dragNow.y, 6, '#FFBE3C');
+  }
+  if(sb.bodies.length !== sbCountShown){
+    sbCountShown = sb.bodies.length;
+    $('sbCount').textContent = sb.bodies.length + ' bodies';
+  }
+}
+(function(){
+  const cv = $('cv-gravity');
+  function pos(e){ const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  cv.addEventListener('pointerdown', e => {
+    sb.dragStart = pos(e); sb.dragNow = pos(e);
+    try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  cv.addEventListener('pointermove', e => { if(sb.dragStart) sb.dragNow = pos(e); });
+  function end(e){
+    if(!sb.dragStart) return;
+    const p = pos(e);
+    const dx = p.x - sb.dragStart.x, dy = p.y - sb.dragStart.y;
+    if(Math.sqrt(dx * dx + dy * dy) < 6) sbSpawn(sb.dragStart.x, sb.dragStart.y, 0, 0); // tap
+    else sbSpawn(sb.dragStart.x, sb.dragStart.y, dx * 1.15, dy * 1.15); // drag = velocity vector
+    sb.dragStart = null; sb.dragNow = null;
+  }
+  cv.addEventListener('pointerup', end);
+  cv.addEventListener('pointercancel', () => { sb.dragStart = null; sb.dragNow = null; });
+  document.querySelectorAll('[data-preset]').forEach(btn =>
+    btn.addEventListener('click', () => sbPreset(btn.dataset.preset)));
+  $('sbPause').addEventListener('click', () => {
+    sb.paused = !sb.paused;
+    $('sbPause').textContent = sb.paused ? '▶️ Chalao' : '⏸️ Roko';
+    $('sbPause').classList.toggle('active', sb.paused);
+  });
+  $('sbClear').addEventListener('click', () => { sb.bodies = []; sb.sparks = []; });
+  $('sbMass').addEventListener('input', e => { sb.spawnMass = +e.target.value; });
+})();
+
+/* ---------- 3. BLACK HOLE ---------- */
+const bh = { mass: 10, disk: [], rnd: mulberry(5000) };
+function bhAddParticle(initial){
+  bh.disk.push({
+    a: bh.rnd() * TAU,
+    rFrac: initial ? 0.30 + bh.rnd() * 0.9 : 1.05 + bh.rnd() * 0.2,
+    speed: 0.55 + bh.rnd() * 0.8,
+    size: 0.8 + bh.rnd() * 2.0
+  });
+}
+for(let i = 0; i < 420; i++) bhAddParticle(true);
+function bhReadout(){
+  const rsKm = 2.953 * bh.mass; // Schwarzschild radius: 2GM/c^2, km per solar mass
+  $('bhReadout').textContent = 'Mass: ' + bh.mass.toFixed(0) + ' Suraj  •  Event horizon: ' +
+    rsKm.toFixed(1) + ' km (2GM/c²)';
+}
+function heatColor(heat, alpha){
+  const stops = [[0, '#7C3CFF'], [0.45, '#FF6C9C'], [0.75, '#FF8A3C'], [1, '#FFFFFF']];
+  for(let i = 1; i < stops.length; i++){
+    if(heat <= stops[i][0]){
+      const f = (heat - stops[i - 1][0]) / (stops[i][0] - stops[i - 1][0]);
+      return mix(stops[i - 1][1], stops[i][1], f, alpha);
+    }
+  }
+  return rgba('#FFFFFF', alpha);
+}
+function drawBlackHole(t, dt){
+  const s = fit($('cv-blackhole')), ctx = s.ctx, w = s.w, h = s.h;
+  for(const p of bh.disk){
+    p.a += p.speed * dt * (1.6 / (0.35 + p.rFrac));
+    p.rFrac -= dt * 0.012 * (1.2 - p.rFrac * 0.5);
+    if(p.rFrac < 0.30){ p.rFrac = 0.95 + bh.rnd() * 0.25; p.a = bh.rnd() * TAU; }
+  }
+  paintSpace(ctx, w, h, t);
+  const cx = w / 2, cy = h * 0.46;
+  const horizon = Math.min(34 + bh.mass * 0.55, w * 0.32);
+  // relativistic jets
+  for(const dir of [-1, 1]){
+    const jetLen = h * 0.30 * (0.7 + 0.3 * Math.sin(t * 3));
+    const g = ctx.createLinearGradient(cx, cy, cx, cy + dir * jetLen);
+    g.addColorStop(0, rgba('#3CD6FF', 0.55));
+    g.addColorStop(1, rgba('#3CD6FF', 0));
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(cx - 7, cy); ctx.lineTo(cx + 7, cy);
+    ctx.lineTo(cx + 2, cy + dir * jetLen); ctx.lineTo(cx - 2, cy + dir * jetLen);
+    ctx.closePath(); ctx.fill();
+  }
+  function drawParticle(p){
+    const r = horizon * 1.25 + p.rFrac * w * 0.34;
+    const x = cx + Math.cos(p.a) * r;
+    const y = cy + Math.sin(p.a) * r * 0.30; // elliptical disk
+    const heat = clamp(1.25 - p.rFrac, 0, 1);
+    const doppler = 0.45 + 0.55 * (0.5 - 0.5 * Math.sin(p.a)); // approaching side brighter
+    circle(ctx, x, y, p.size * (0.7 + heat), heatColor(heat, 0.85 * doppler));
+  }
+  for(const p of bh.disk) if(Math.sin(p.a) < 0) drawParticle(p); // back half
+  // photon ring glow + horizon
+  const g = ctx.createRadialGradient(cx, cy, horizon * 0.6, cx, cy, horizon * 1.85);
+  g.addColorStop(0, rgba('#FFBE3C', 0));
+  g.addColorStop(0.62, rgba('#FFBE3C', 0.35));
+  g.addColorStop(1, rgba('#FFBE3C', 0));
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(cx, cy, horizon * 1.85, 0, TAU); ctx.fill();
+  circle(ctx, cx, cy, horizon, '#000000');
+  ctx.beginPath(); ctx.arc(cx, cy, horizon * 1.04, 0, TAU);
+  ctx.strokeStyle = '#FFE9B8'; ctx.lineWidth = 3.2; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, horizon * 1.16, 0, TAU);
+  ctx.strokeStyle = rgba('#FFBE3C', 0.65); ctx.lineWidth = 1.4; ctx.stroke();
+  for(const p of bh.disk) if(Math.sin(p.a) >= 0) drawParticle(p); // front half
+}
+$('bhFeed').addEventListener('click', () => {
+  bh.mass = Math.min(200, bh.mass + 4);
+  for(let i = 0; i < 90; i++) bhAddParticle(false);
+  if(bh.disk.length > 900) bh.disk.splice(0, bh.disk.length - 900);
+  bhReadout();
+});
+$('bhReset').addEventListener('click', () => { bh.mass = 10; bhReadout(); });
+bhReadout();
+
+/* ---------- 4. TIME RACE ---------- */
+const tr = { beta: 0.9, earthAge: 25, shipAge: 25 };
+function trGamma(){ return 1 / Math.sqrt(1 - tr.beta * tr.beta); }
+function trReadout(){
+  $('trSpeed').textContent = 'Ship speed: ' + tr.beta.toFixed(3) + 'c';
+  $('trGamma').textContent = 'γ = ' + trGamma().toFixed(2);
+}
+$('trBeta').addEventListener('input', e => { tr.beta = +e.target.value; trReadout(); });
+$('trReset').addEventListener('click', () => { tr.earthAge = 25; tr.shipAge = 25; });
+trReadout();
+const trStreaks = [];
+(function(){ const rnd = mulberry(400); for(let i = 0; i < 70; i++)
+  trStreaks.push({ x: rnd(), y: rnd(), sp: rnd(), len: rnd() }); })();
+function drawClock(ctx, cx, cy, r, angle, col, label, sub){
+  glowOrb(ctx, cx, cy, r, col, '#141432');
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU);
+  ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.stroke();
+  for(let i = 0; i < 12; i++){
+    const a = i * Math.PI / 6;
+    ctx.strokeStyle = 'rgba(255,255,255,0.54)'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(a) * r * 0.82, cy + Math.sin(a) * r * 0.82);
+    ctx.lineTo(cx + Math.cos(a) * r * 0.94, cy + Math.sin(a) * r * 0.94);
+    ctx.stroke();
+  }
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.moveTo(cx, cy);
+  ctx.lineTo(cx + Math.cos(angle) * r * 0.72, cy + Math.sin(angle) * r * 0.72); ctx.stroke();
+  ctx.strokeStyle = col; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(cx, cy);
+  ctx.lineTo(cx + Math.cos(angle / 12) * r * 0.5, cy + Math.sin(angle / 12) * r * 0.5); ctx.stroke();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 17px system-ui, sans-serif';
+  ctx.fillText(label, cx, cy + r + 28);
+  ctx.fillStyle = col;
+  ctx.font = '800 14px system-ui, sans-serif';
+  ctx.fillText(sub, cx, cy + r + 50);
+}
+function drawTime(t){
+  const s = fit($('cv-time')), ctx = s.ctx, w = s.w, h = s.h;
+  const gamma = trGamma();
+  paintSpace(ctx, w, h, t);
+  // star streaks
+  for(const st of trStreaks){
+    const y = st.y * h * 0.62;
+    const span = w + 160;
+    let x = (st.x * w - t * (60 + tr.beta * 900) * (0.4 + st.sp)) % span;
+    if(x < 0) x += span;
+    x -= 80;
+    const len = 8 + tr.beta * 90 * st.len;
+    ctx.strokeStyle = 'rgba(255,255,255,' + (0.12 + tr.beta * 0.5).toFixed(3) + ')';
+    ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + len, y); ctx.stroke();
+  }
+  const cy = h * 0.32, clockR = Math.min(62, w * 0.17);
+  drawClock(ctx, w * 0.27, cy, clockR, t * 2.2, '#3CD6FF', '🌍 Earth',
+    'Umar ' + tr.earthAge.toFixed(1) + ' saal');
+  drawClock(ctx, w * 0.73, cy, clockR, t * 2.2 / gamma, '#FF6C9C', '🚀 Ship',
+    'Umar ' + tr.shipAge.toFixed(1) + ' saal');
+  // ship with length contraction + trail
+  const shipY = h * 0.60;
+  const shipX = w * (0.14 + 0.72 * ((t * (0.05 + tr.beta * 0.22)) % 1));
+  for(let k = 1; k <= 16; k++)
+    circle(ctx, shipX - k * 9, shipY, 7 * (1 - k / 18), rgba('#3CD6FF', 0.30 * (1 - k / 16)));
+  const contract = clamp(Math.sqrt(1 - tr.beta * tr.beta), 0.12, 1);
+  ctx.save(); ctx.translate(shipX, shipY); ctx.scale(contract, 1);
+  const hull = ctx.createLinearGradient(-34, 0, 34, 0);
+  hull.addColorStop(0, '#B9C6FF'); hull.addColorStop(1, '#5B6CFF');
+  ctx.fillStyle = hull;
+  ctx.beginPath();
+  ctx.moveTo(34, 0);
+  ctx.quadraticCurveTo(6, -15, -26, -11);
+  ctx.lineTo(-34, 0); ctx.lineTo(-26, 11);
+  ctx.quadraticCurveTo(6, 15, 34, 0);
+  ctx.closePath(); ctx.fill();
+  circle(ctx, 10, 0, 6, '#FFBE3C');
+  ctx.restore();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '700 14px system-ui, sans-serif';
+  ctx.fillText('Ship ke 10 saal = Earth ke ' + (10 * gamma).toFixed(1) + ' saal', w / 2, shipY + 42);
+  ctx.fillStyle = 'rgba(255,255,255,0.75)';
+  ctx.fillText('Ship ki lambai bhi sikud gayi!', w / 2, shipY + 64);
+}
+
+/* ---------- 5a. DOUBLE-SLIT ---------- */
+const slit = { detector: false, firing: false, photons: [], hits: [], statusShown: '' };
+function slitSample(){
+  if(slit.detector){
+    const centre = Math.random() < 0.5 ? -0.32 : 0.32;
+    return clamp(centre + (Math.random() + Math.random() - 1) * 0.16, -1, 1);
+  }
+  while(true){ // rejection sampling: intensity = cos^2(y*9) * gaussian envelope
+    const y = Math.random() * 2 - 1;
+    const intensity = Math.pow(Math.cos(y * 9), 2) * Math.exp(-y * y * 1.6);
+    if(Math.random() < intensity) return y;
+  }
+}
+function drawSlit(t, dt){
+  const s = fit($('cv-slit')), ctx = s.ctx, w = s.w, h = s.h;
+  if(slit.firing && slit.photons.length < 60 && Math.random() < dt * 34)
+    slit.photons.push({ prog: 0, targetY: slitSample(), slitSide: Math.random() < 0.5 ? -1 : 1 });
+  for(const p of slit.photons){
+    p.prog += dt * 0.85;
+    if(p.prog >= 1) slit.hits.push(p.targetY);
+  }
+  slit.photons = slit.photons.filter(p => p.prog < 1);
+  if(slit.hits.length > 4000) slit.hits.splice(0, slit.hits.length - 4000);
+
+  paintSpace(ctx, w, h, t, false);
+  const srcX = w * 0.09, wallX = w * 0.44, screenX = w * 0.90, cy = h * 0.42;
+  for(let i = 0; i < 5; i++){ // wave rings from source
+    const r = (t * 90 + i * 46) % 230;
+    ctx.beginPath(); ctx.arc(srcX, cy, r, 0, TAU);
+    ctx.strokeStyle = rgba('#3CD6FF', 0.35 * (1 - r / 230)); ctx.lineWidth = 1.6; ctx.stroke();
+  }
+  glowOrb(ctx, srcX, cy, 11, '#FFBE3C', '#9E5A1B');
+  ctx.fillStyle = '#3A3A6E';
+  const segs = [[0, cy - h * 0.17], [cy - h * 0.085, cy + h * 0.085], [cy + h * 0.17, h]];
+  for(const seg of segs){
+    const y0 = Math.max(0, seg[0]), y1 = Math.min(h, seg[1]);
+    if(y1 > y0) ctx.fillRect(wallX - 5, y0, 10, y1 - y0);
+  }
+  ctx.fillStyle = '#2A2A55';
+  ctx.fillRect(screenX, 10, 6, Math.max(10, h - 128));
+  for(const y of slit.hits)
+    circle(ctx, screenX - 4, cy + y * h * 0.34, 1.8, rgba('#3CD6FF', 0.85));
+  for(const p of slit.photons){
+    let x, y;
+    const slitY = cy + p.slitSide * h * 0.127;
+    if(p.prog < 0.45){
+      const f = p.prog / 0.45;
+      x = lerp(srcX, wallX, f); y = lerp(cy, slitY, f);
+    } else {
+      const f = (p.prog - 0.45) / 0.55;
+      x = lerp(wallX, screenX - 4, f); y = lerp(slitY, cy + p.targetY * h * 0.34, f);
+    }
+    glowOrb(ctx, x, y, 3.4, '#FFFFFF', '#3CD6FF');
+  }
+  if(slit.detector)
+    for(const d of [-1, 1]) glowOrb(ctx, wallX + 20, cy + d * h * 0.127, 7, '#FF5252', '#6E1428');
+  const status = slit.hits.length === 0
+    ? 'Photon chalao — wave hai ya particle?'
+    : slit.hits.length + ' photons — ' + (slit.detector
+        ? 'detector ON: stripes GAYAB, sirf 2 blobs!'
+        : 'interference stripes ban rahi hain!');
+  if(status !== slit.statusShown){ slit.statusShown = status; $('slitStatus').textContent = status; }
+}
+$('slitFire').addEventListener('click', () => {
+  slit.firing = !slit.firing;
+  $('slitFire').textContent = slit.firing ? '⏸️ Roko' : '🔫 Photons Chalao';
+});
+$('slitDetector').addEventListener('click', () => {
+  slit.detector = !slit.detector;
+  slit.hits = []; slit.photons = [];
+  $('slitDetector').textContent = slit.detector ? '👁️ Detector ON' : '👁️ Detector OFF';
+  $('slitDetector').classList.toggle('active', slit.detector);
+});
+$('slitClear').addEventListener('click', () => { slit.hits = []; });
+
+/* ---------- 5b. SCALE ZOOM ---------- */
+const SCALE_STOPS = [
+  [-35.0, 'Planck Length', '1.6×10⁻³⁵ m — sabse chhoti lambai'],
+  [-15.0, 'Proton', '~10⁻¹⁵ m'],
+  [-10.0, 'Hydrogen Atom', '~10⁻¹⁰ m'],
+  [-9.0, 'DNA', '2 nanometer chauda'],
+  [-7.0, 'Virus', '~100 nanometer'],
+  [-6.0, 'Bacteria', '1 micrometer'],
+  [-4.0, 'Baal', '~0.1 mm chauda'],
+  [-2.0, 'Cheenti', '~5 mm'],
+  [0.24, 'Insaan', '1.7 m — tum yahan ho'],
+  [2.5, 'Eiffel Tower', '330 m'],
+  [3.95, 'Mount Everest', '8.8 km'],
+  [7.1, 'Earth', '12,742 km diameter'],
+  [9.14, 'Suraj', '13.9 lakh km diameter'],
+  [11.17, 'Earth–Suraj', '15 crore km'],
+  [13.2, 'Solar System', 'Neptune tak'],
+  [16.6, 'Proxima Centauri', '4.246 light-year door'],
+  [21.0, 'Milky Way', '1 lakh light-year chaudi'],
+  [26.9, 'Observable Universe', '93 arab light-year — sab kuch']
+];
+let scaleLogM = 0.24;
+function scaleReadout(){
+  let nearest = SCALE_STOPS[0];
+  for(const st of SCALE_STOPS)
+    if(Math.abs(st[0] - scaleLogM) < Math.abs(nearest[0] - scaleLogM)) nearest = st;
+  $('scaleName').textContent = nearest[1];
+  $('scaleFact').textContent = nearest[2] + '  •  10^' + scaleLogM.toFixed(1) + ' metre';
+}
+$('scaleSlider').addEventListener('input', e => { scaleLogM = +e.target.value; scaleReadout(); });
+scaleReadout();
+const tunnel = [], continents = [], galaxyJitter = [];
+(function(){
+  let rnd = mulberry(800);
+  for(let i = 0; i < 90; i++) tunnel.push({ a: rnd() * TAU, f: rnd() });
+  rnd = mulberry(200);
+  for(let i = 0; i < 7; i++) continents.push({ a: rnd() * TAU, d: rnd(), r: 0.10 + rnd() * 0.13 });
+  rnd = mulberry(1234);
+  for(let i = 0; i < 480; i++) galaxyJitter.push(rnd() - 0.5);
+})();
+function drawScale(t){
+  const s = fit($('cv-scale')), ctx = s.ctx, w = s.w, h = s.h;
+  paintSpace(ctx, w, h, t);
+  const cx = w / 2, cy = h * 0.38;
+  const frac = clamp((scaleLogM + 35) / 62, 0, 1);
+  for(const st of tunnel){ // rushing star tunnel
+    const rr = ((st.f + t * 0.05) % 1) * w * 0.62;
+    circle(ctx, cx + Math.cos(st.a) * rr, cy + Math.sin(st.a) * rr,
+      0.8 + rr / w * 2.4, 'rgba(255,255,255,' + (0.15 + 0.6 * rr / w).toFixed(3) + ')');
+  }
+  if(scaleLogM < -6){ // atom: nucleus + electron orbits
+    const orbitR = 46 + frac * 130;
+    for(let i = 0; i < 3; i++){
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(i * Math.PI / 3 + t * 0.25);
+      ctx.beginPath(); ctx.ellipse(0, 0, orbitR, orbitR * 0.39, 0, 0, TAU);
+      ctx.strokeStyle = rgba('#3CD6FF', 0.55); ctx.lineWidth = 1.6; ctx.stroke();
+      const ea = t * (2.2 + i * 0.7) + i * 2.1;
+      glowOrb(ctx, Math.cos(ea) * orbitR, Math.sin(ea) * orbitR * 0.39, 6, '#3CD6FF', '#1B5E7E');
+      ctx.restore();
+    }
+    glowOrb(ctx, cx, cy, 20 + 3 * Math.sin(t * 3), '#FF6C9C', '#8A1B4E');
+  } else if(scaleLogM < 8){ // planet world
+    const r = 54 + frac * 66;
+    glowOrb(ctx, cx, cy, r, '#6CB8FF', '#1B4E9E');
+    for(const c of continents){
+      const a = c.a + t * 0.05, d = c.d * r * 0.62;
+      circle(ctx, cx + Math.cos(a) * d, cy + Math.sin(a) * d * 0.8, r * c.r, rgba('#3CD68A', 0.75));
+    }
+    circle(ctx, cx + Math.cos(t * 0.9) * r * 1.55, cy + Math.sin(t * 0.9) * r * 0.6, 9, 'rgba(255,255,255,0.7)');
+  } else { // galaxy spiral
+    for(let arm = 0; arm < 2; arm++){
+      for(let i = 0; i < 240; i++){
+        const f = i / 240;
+        const a = arm * Math.PI + f * 4.6 + t * 0.14;
+        const r = 8 + f * w * 0.40;
+        const jitter = galaxyJitter[arm * 240 + i] * 26 * f;
+        circle(ctx, cx + Math.cos(a) * r + jitter, cy + Math.sin(a) * r * 0.62 + jitter * 0.4,
+          2.3 * (1 - f * 0.6), mix('#FFE9B8', '#7C9CFF', f, 0.85 - f * 0.45));
+      }
+    }
+    glowOrb(ctx, cx, cy, 24, '#FFFFFF', '#FFBE3C');
+  }
+}
+
+/* ---------- 5c. REALITY DIAL ---------- */
+const dial = { hExp: 0, gExp: 0, cExp: 0 };
+function fmtNum(v){
+  if(!isFinite(v)) return '∞';
+  if(v !== 0 && (Math.abs(v) >= 10000 || Math.abs(v) < 0.01)) return v.toExponential(1);
+  return v.toFixed(v >= 100 ? 0 : 2);
+}
+function dialReadout(){
+  const weight = 70 * Math.pow(10, dial.gExp);
+  const rsMm = 8.87 * Math.pow(10, dial.gExp) / Math.pow(10, 2 * dial.cExp);
+  $('dialReadout').textContent = 'Atom 10^' + dial.hExp.toFixed(0) + '× bada • Tumhara weight ' +
+    fmtNum(weight) + ' kg • Earth black-hole size ' + fmtNum(rsMm) + ' mm';
+  $('dialHVal').textContent = '10^' + dial.hExp.toFixed(0) + '×';
+  $('dialGVal').textContent = '10^' + dial.gExp.toFixed(1) + '×';
+  $('dialCVal').textContent = '10^' + dial.cExp.toFixed(1) + '×';
+}
+$('dialH').addEventListener('input', e => { dial.hExp = +e.target.value; dialReadout(); });
+$('dialG').addEventListener('input', e => { dial.gExp = +e.target.value; dialReadout(); });
+$('dialC').addEventListener('input', e => { dial.cExp = +e.target.value; dialReadout(); });
+$('dialReset').addEventListener('click', () => {
+  dial.hExp = 0; dial.gExp = 0; dial.cExp = 0;
+  $('dialH').value = 0; $('dialG').value = 0; $('dialC').value = 0;
+  dialReadout();
+});
+dialReadout();
+const dialStreaks = [];
+(function(){ const rnd = mulberry(600); for(let i = 0; i < 26; i++)
+  dialStreaks.push({ x: rnd(), y: rnd() }); })();
+function drawDial(t){
+  const s = fit($('cv-dial')), ctx = s.ctx, w = s.w, h = s.h;
+  paintSpace(ctx, w, h, t);
+  // atom orbits swell with h
+  const atomScale = Math.pow(10, dial.hExp / 6); // visual compression
+  const atomX = w * 0.30, atomY = h * 0.32;
+  const orbitR = clamp(34 * atomScale, 20, w * 0.30);
+  for(let i = 0; i < 3; i++){
+    ctx.save(); ctx.translate(atomX, atomY); ctx.rotate(i * Math.PI / 3 + t * 0.3);
+    ctx.beginPath(); ctx.ellipse(0, 0, orbitR, orbitR * 0.39, 0, 0, TAU);
+    ctx.strokeStyle = rgba('#3CD6FF', 0.6); ctx.lineWidth = 1.6; ctx.stroke();
+    const ea = t * (2.4 + i * 0.8) + i * 2.1;
+    glowOrb(ctx, Math.cos(ea) * orbitR, Math.sin(ea) * orbitR * 0.39, 6, '#3CD6FF', '#1B5E7E');
+    ctx.restore();
+  }
+  glowOrb(ctx, atomX, atomY, 17, '#FF6C9C', '#8A1B4E');
+  // planet squashes with G
+  const squash = clamp(1 - dial.gExp * 0.13, 0.45, 1.25);
+  ctx.save(); ctx.translate(w * 0.74, h * 0.32);
+  ctx.scale(Math.min(1.3, 2 - squash), squash);
+  glowOrb(ctx, 0, 0, 52, '#6CB8FF', '#1B4E9E');
+  ctx.restore();
+  // light streaks speed with c
+  const speed = 40 * Math.pow(10, dial.cExp);
+  for(const st of dialStreaks){
+    const y = st.y * h * 0.55;
+    const span = w + 120;
+    let x = (st.x * w + t * speed) % span;
+    if(x < 0) x += span;
+    x -= 60;
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x, y);
+    ctx.lineTo(x + Math.min(190, 14 + speed * 0.12), y); ctx.stroke();
+  }
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '700 14px system-ui, sans-serif';
+  ctx.fillText('Constants badlo — atom phoolta hai, planet dabta hai.', w / 2, h * 0.58);
+  ctx.fillStyle = 'rgba(255,255,255,0.75)';
+  ctx.fillText('Ye feature kisi aur app mein nahi hai.', w / 2, h * 0.58 + 22);
+}
+
+/* ---------- shell: tabs, segments, pro sheet, splash, PWA ---------- */
+const SCREENS = ['s-home', 's-gravity', 's-blackhole', 's-time', 's-explore'];
+let activeTab = 0, activeSeg = 0;
+function goTab(i){
+  activeTab = i;
+  SCREENS.forEach((id, k) => $(id).classList.toggle('on', k === i));
+  document.querySelectorAll('#nav button').forEach((b, k) => b.classList.toggle('on', k === i));
+}
+document.querySelectorAll('#nav button').forEach(b =>
+  b.addEventListener('click', () => goTab(+b.dataset.tab)));
+document.querySelectorAll('[data-go]').forEach(b =>
+  b.addEventListener('click', () => goTab(+b.dataset.go)));
+const SUBS = ['sub-slit', 'sub-scale', 'sub-dial'];
+document.querySelectorAll('.segbtn').forEach(b => b.addEventListener('click', () => {
+  activeSeg = +b.dataset.seg;
+  SUBS.forEach((id, k) => $(id).classList.toggle('on', k === activeSeg));
+  document.querySelectorAll('.segbtn').forEach((x, k) => x.classList.toggle('active', k === activeSeg));
+}));
+function showPro(){ $('sheetWrap').classList.add('on'); }
+function hidePro(){ $('sheetWrap').classList.remove('on'); }
+document.querySelectorAll('[data-pro]').forEach(b => b.addEventListener('click', showPro));
+$('sheetBg').addEventListener('click', hidePro);
+$('proBtn').addEventListener('click', hidePro);
+setTimeout(() => {
+  const sp = $('splash');
+  sp.style.opacity = '0';
+  setTimeout(() => sp.remove(), 550);
+}, 1900);
+let deferredInstall = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstall = e;
+  $('installBtn').style.display = '';
+});
+$('installBtn').addEventListener('click', async () => {
+  if(!deferredInstall) return;
+  deferredInstall.prompt();
+  await deferredInstall.userChoice;
+  deferredInstall = null;
+  $('installBtn').style.display = 'none';
+});
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+/* ---------- main loop ---------- */
+const bootTime = performance.now();
+let lastNow = bootTime;
+function frame(now){
+  const t = (now - bootTime) / 1000;
+  const dt = Math.min(0.05, (now - lastNow) / 1000);
+  lastNow = now;
+  // time race ages always tick (reset at 95)
+  const gamma = trGamma();
+  tr.earthAge += dt * 0.55;
+  tr.shipAge += dt * 0.55 / gamma;
+  if(tr.earthAge > 95){ tr.earthAge = 25; tr.shipAge = 25; }
+  if(activeTab === 0) drawHome(t);
+  else if(activeTab === 1) drawGravity(t, dt);
+  else if(activeTab === 2) drawBlackHole(t, dt);
+  else if(activeTab === 3) drawTime(t);
+  else if(activeTab === 4){
+    if(activeSeg === 0) drawSlit(t, dt);
+    else if(activeSeg === 1) drawScale(t);
+    else drawDial(t);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 </script>
 </body>
 </html>
