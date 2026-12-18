@@ -67,6 +67,16 @@ nav button.on{color:#fff;background:rgba(124,108,255,.35)}
 #sheet .feats{color:rgba(255,255,255,.75);font-size:15px;line-height:1.6;text-align:left;display:inline-block;margin:0 auto}
 #sheet .probtn{background:#ffbe3c;color:#000;border:none;border-radius:16px;padding:15px 30px;font-size:15px;font-weight:900;cursor:pointer;font-family:inherit;margin-top:18px;width:100%}
 #sheet .note{color:rgba(255,255,255,.42);font-size:12px;margin:10px 0 0}
+
+.morewrap{overflow-y:auto;padding:14px 16px 24px;color:#fff}
+.morewrap h2{font-size:19px;margin:20px 0 8px}.morewrap p{color:rgba(255,255,255,.65);font-size:13px;line-height:1.55}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px;margin:10px 0}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:14px}
+.row:last-child{border-bottom:none}.row span{flex:1}.row small{display:block;color:rgba(255,255,255,.5);font-size:11.5px}
+input[type=text]{width:100%;padding:12px;border-radius:14px;border:none;background:rgba(255,255,255,.08);color:#fff;font-family:inherit}
+.exo{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13.5px}.exo b{font-size:15px}
+.star{background:none;border:none;font-size:20px;cursor:pointer}
+#cv-more{width:100%;height:300px;border-radius:18px;display:block;background:#030309}
 </style>
 </head>
 <body>
@@ -141,7 +151,7 @@ nav button.on{color:#fff;background:rgba(124,108,255,.35)}
         <div class="sliderow"><input type="range" id="trBeta" min="0" max="0.999" step="0.001" value="0.9" style="accent-color:#3cd6ff" aria-label="Ship speed"></div>
         <div class="chips" style="padding:4px 0 0">
           <button class="chip" id="trReset">Reset umar</button>
-          <button class="chip" data-pro>🔒 Pro: Big Bang Time Machine</button>
+          <button class="chip" data-pro>👑 Pro dekho</button>
         </div>
       </div>
     </div>
@@ -201,7 +211,7 @@ nav button.on{color:#fff;background:rgba(124,108,255,.35)}
               <span class="val" id="dialCVal" style="color:#ff6c9c;width:52px;text-align:right"></span></div>
             <div class="chips" style="padding:4px 0 0;justify-content:center">
               <button class="chip" id="dialReset">🌍 Asli Reality</button>
-              <button class="chip" data-pro>🔒 Pro: Supernova</button>
+              <button class="chip" data-pro>👑 Pro dekho</button>
             </div>
           </div>
         </div>
@@ -209,12 +219,57 @@ nav button.on{color:#fff;background:rgba(124,108,255,.35)}
     </div>
   </section>
 
+  <!-- 6. MORE: v3 labs + settings -->
+  <section class="screen" id="s-more"><div class="morewrap">
+    <div class="title"><h1>More Labs</h1><p>Supernova, Big Bang, Moon, Exoplanets, Sky + Settings</p></div>
+    <div class="chips" style="padding:8px 0">
+      <button class="chip moremode active" data-mode="supernova">💥 Supernova</button>
+      <button class="chip moremode" data-mode="bigbang">🌌 Big Bang</button>
+      <button class="chip moremode" data-mode="moon">🌙 Moon/Eclipse</button>
+      <button class="chip moremode" data-mode="sky">✨ Sky</button>
+    </div>
+    <canvas id="cv-more"></canvas>
+    <div class="card">
+      <div class="readout" id="moreReadout"></div>
+      <div class="sliderow"><label id="moreSliderLabel">Taara mass</label>
+        <input type="range" id="moreSlider" min="3" max="40" step="0.1" value="15" style="accent-color:#ff6c9c"></div>
+      <div class="btnrow"><button class="btn" id="moreAction" style="background:#ff6c9c">💥 SUPERNOVA KARO</button></div>
+    </div>
+    <div class="card"><b>✨ Aaj ka Space Fact</b><p id="dailyFact"></p></div>
+    <h2>🪐 Exoplanets</h2>
+    <input type="text" id="exoSearch" placeholder="🔍 Exoplanet search karo…">
+    <div id="exoList"></div>
+    <h2>🧮 Calculators</h2>
+    <div class="card">
+      <div class="sliderow"><label>Earth weight (kg)</label><input type="range" id="calcW" min="20" max="150" value="70" style="accent-color:#ffbe3c"></div>
+      <p id="calcOut"></p>
+      <div class="sliderow"><label>Doori (light-year)</label><input type="range" id="calcD" min="0.1" max="100" step="0.1" value="4.2" style="accent-color:#3cd6ff"></div>
+      <div class="sliderow"><label>Speed (c)</label><input type="range" id="calcS" min="0.1" max="0.999" step="0.001" value="0.9" style="accent-color:#ff6c9c"></div>
+      <p id="calcTrip"></p>
+    </div>
+    <h2>⚙️ Settings</h2>
+    <div class="card" id="settingsCard"></div>
+    <h2>🏆 Achievements</h2><div class="card" id="achCard"></div>
+    <h2>⭐ Favorites</h2><div class="card" id="favCard"></div>
+    <h2>App Options</h2>
+    <div class="card">
+      <div class="row"><span>📤 Share App<small>Link copy karke doston ko bhejo</small></span><button class="chip" id="shareBtn">Copy</button></div>
+      <div class="row"><span>⭐ Rate Us<small>Play listing jald aa rahi hai</small></span><button class="chip" id="rateBtn">Feedback</button></div>
+      <div class="row"><span>❓ Help / Tutorial</span><button class="chip" data-panel="help">Kholo</button></div>
+      <div class="row"><span>🆕 What's New v3</span><button class="chip" data-panel="new">Kholo</button></div>
+      <div class="row"><span>🔒 Privacy Policy<small>Koi data collect nahi hota</small></span><button class="chip" data-panel="privacy">Padho</button></div>
+      <div class="row"><span>ℹ️ About<small>Reality Remote v3.0.0</small></span><button class="chip" data-panel="about">Padho</button></div>
+      <p id="panelText"></p>
+    </div>
+  </div></section>
+
   <nav id="nav">
     <button class="on" data-tab="0"><span class="ic">🌍</span>Universe</button>
     <button data-tab="1"><span class="ic">🌀</span>Gravity</button>
     <button data-tab="2"><span class="ic">🕳️</span>Black Hole</button>
     <button data-tab="3"><span class="ic">⏳</span>Time</button>
     <button data-tab="4"><span class="ic">🧭</span>Explore</button>
+    <button data-tab="5"><span class="ic">✨</span>More</button>
   </nav>
 </div>
 
@@ -223,9 +278,9 @@ nav button.on{color:#fff;background:rgba(124,108,255,.35)}
   <div id="sheetBg"></div>
   <div id="sheet" role="dialog" aria-label="Reality Remote Pro">
     <h2>👑 Reality Remote Pro</h2>
-    <div class="feats">💥 Supernova + Galaxy Collision presets<br>🪐 500-body mega sandbox<br>⏳ Big Bang Time Machine<br>📸 4K share cards • No ads</div>
+    <div class="feats">🌌 Galaxy Collision preset<br>🪐 500-body mega sandbox<br>📸 4K share cards • No ads<br>🎨 Extra themes</div>
     <button class="probtn" id="proBtn">Pro — ₹149/month • jald aa raha hai</button>
-    <p class="note">Free version mein saare 5 labs poori tarah khule hain. Koi zabardasti nahi.</p>
+    <p class="note">Free version mein saare labs khule hain — Supernova aur Big Bang bhi. Koi zabardasti nahi.</p>
   </div>
 </div>
 
@@ -927,7 +982,7 @@ function drawDial(t){
 }
 
 /* ---------- shell: tabs, segments, pro sheet, splash, PWA ---------- */
-const SCREENS = ['s-home', 's-gravity', 's-blackhole', 's-time', 's-explore'];
+const SCREENS = ['s-home', 's-gravity', 's-blackhole', 's-time', 's-explore', 's-more'];
 let activeTab = 0, activeSeg = 0;
 function goTab(i){
   activeTab = i;
@@ -969,6 +1024,155 @@ $('installBtn').addEventListener('click', async () => {
 });
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
+/* ---------- v3: more labs, settings, achievements ---------- */
+const prefs = JSON.parse(localStorage.getItem('rr-v3') || '{"sound":true,"haptics":true,"hindi":true,"night":false,"notif":false,"quality":1,"favorites":[],"achievements":[]}');
+function savePrefs(){ localStorage.setItem('rr-v3', JSON.stringify(prefs)); }
+function award(id){ if(!prefs.achievements.includes(id)){ prefs.achievements.push(id); savePrefs(); renderAch(); } }
+const FACTS = ['Neutron star ka ek chammach ~1 arab ton bhaari hoga.','Suraj ki roshni Earth tak 8 minute 20 second mein aati hai.','Milky Way aur Andromeda ~4.5 arab saal mein takrayengi.','Venus par ek din, ek saal se lamba hai.','Observable universe ~93 arab light-year chauda hai.','Saturn paani se halka hai.','Moon har saal Earth se 3.8 cm door ja raha hai.','Proxima Centauri tak light ko 4.246 saal lagte hain.'];
+$('dailyFact').textContent = FACTS[Math.floor(Date.now()/86400000) % FACTS.length];
+let moreMode = 'supernova', boomAt = -1, skySel = 0;
+const CONS = [
+ ['Orion (Shikari)', [[.30,.16],[.68,.20],[.42,.46],[.50,.50],[.58,.54],[.34,.84],[.66,.88]], [[0,2],[1,4],[2,3],[3,4],[2,5],[4,6],[0,1]]],
+ ['Ursa Major (Saptarishi)', [[.14,.62],[.30,.58],[.44,.62],[.56,.52],[.70,.40],[.82,.30],[.90,.42]], [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[3,6]]],
+ ['Cassiopeia (Rani)', [[.12,.38],[.32,.60],[.50,.36],[.68,.58],[.88,.34]], [[0,1],[1,2],[2,3],[3,4]]],
+ ['Scorpius (Bichhoo)', [[.20,.18],[.30,.30],[.42,.40],[.52,.54],[.58,.70],[.68,.82],[.82,.80],[.88,.66]], [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]]]];
+function moreSetup(){
+  const cfg = {supernova:['Taara mass (Suraj)',3,40,15,'💥 SUPERNOVA KARO'],
+    bigbang:['Big Bang → Aaj',0,100,0,'⏩ Aaj tak jao'],
+    moon:['Chaand ka din (0–29.5)',0,29.53,((Date.now()-Date.UTC(2000,0,6,18,14))/86400000)%29.53,'🌑 Eclipse alignment'],
+    sky:['Constellation chuno',0,3,0,'✨ Agla constellation']}[moreMode];
+  $('moreSliderLabel').textContent = cfg[0];
+  const sl = $('moreSlider'); sl.min=cfg[1]; sl.max=cfg[2]; sl.value=cfg[3]; sl.step = moreMode==='sky'?1:0.1;
+  $('moreAction').textContent = cfg[4]; boomAt = -1;
+}
+document.querySelectorAll('.moremode').forEach(b => b.addEventListener('click', () => {
+  moreMode = b.dataset.mode;
+  document.querySelectorAll('.moremode').forEach(x => x.classList.toggle('active', x===b));
+  moreSetup();
+}));
+$('moreAction').addEventListener('click', () => {
+  if(moreMode==='supernova'){ boomAt = performance.now()/1000; award('supernova'); }
+  else if(moreMode==='bigbang'){ $('moreSlider').value = 100; award('bigbang'); }
+  else if(moreMode==='moon'){ $('moreSlider').value = 14.77; award('moon'); }
+  else { skySel = (skySel+1)%CONS.length; $('moreSlider').value = skySel; }
+  if(prefs.haptics && navigator.vibrate) navigator.vibrate(15);
+});
+function drawMore(t){
+  const cv = $('cv-more'); const d = fit(cv); const ctx = d.ctx, w = d.w, h = d.h;
+  paintSpace(ctx, w, h, t, true);
+  const cx = w/2, cy = h*0.46, v = +$('moreSlider').value;
+  if(moreMode==='supernova'){
+    const rem = v<8?'White dwarf bachega':v<=20?'Neutron star bachega':'Black hole bachega';
+    $('moreReadout').textContent = 'Taara: '+v.toFixed(0)+' Suraj ka mass • '+rem;
+    if(boomAt<0){ glowOrb(ctx,cx,cy,30+v*1.4+3*Math.sin(t*5),'#ffb86c','#b93a1b'); }
+    else{
+      const f = performance.now()/1000-boomAt, rnd = mulberry(9);
+      ctx.strokeStyle = rgba('#ffbe3c', clamp(1-f/2.2,0,1)); ctx.lineWidth=5;
+      ctx.beginPath(); ctx.arc(cx,cy,f*w*0.8,0,TAU); ctx.stroke();
+      for(let i=0;i<240;i++){ const a=rnd()*TAU, dd=f*w*0.6*(0.25+rnd()*0.95);
+        circle(ctx,cx+Math.cos(a)*dd,cy+Math.sin(a)*dd*0.92,1.4+rnd()*2.6,rgba('#ff8a3c',clamp(1-f/2.6,0,1))); }
+      if(f>0.5){ if(v>20){circle(ctx,cx,cy,18,'#000');ctx.strokeStyle='#ffbe3c';ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,20,0,TAU);ctx.stroke();}
+        else glowOrb(ctx,cx,cy,11,'#ffffff','#3cd6ff'); }
+    }
+  } else if(moreMode==='bigbang'){
+    const f = v/100, eras = [[0,'Big Bang — 13.8 arab saal pehle'],[0.25,'Pehle particles bane'],[0.45,'Pehle atoms, roshni azaad (CMB)'],[0.65,'Pehle taare jale'],[0.8,'Galaxies + Suraj bana'],[0.93,'Earth + jeevan'],[1,'Aaj — tum ye app chala rahe ho']];
+    let era = eras[0]; eras.forEach(e=>{ if(f>=e[0]) era=e; });
+    $('moreReadout').textContent = era[1];
+    const rnd = mulberry(12), spread = 6+f*w*0.52;
+    for(let i=0;i<300;i++){ const a=rnd()*TAU, dd=Math.pow(rnd(),0.6)*spread;
+      circle(ctx,cx+Math.cos(a)*dd,cy+Math.sin(a)*dd*0.9,1+rnd()*2.2, f>0.62?rgba('#9ac8ff',0.9):rgba('#ffb86c',0.95)); }
+    glowOrb(ctx,cx,cy,30*(1-f)+8,'#ffffff','#ffbe3c');
+    if(v>97) award('bigbang');
+  } else if(moreMode==='moon'){
+    const phase = v/29.53, illum = (1-Math.cos(phase*TAU))/2;
+    $('moreReadout').textContent = 'Chaand '+(illum*100).toFixed(0)+'% roshan • Din '+v.toFixed(1)+' / 29.5';
+    glowOrb(ctx,cx,cy,74,'#f2f0e4','#8a93a8');
+    ctx.save(); ctx.beginPath(); ctx.arc(cx,cy,74,0,TAU); ctx.clip();
+    ctx.fillStyle='rgba(5,5,15,0.94)';
+    const k = Math.cos(phase*TAU);
+    if(phase<0.5){ ctx.fillRect(cx-74,cy-74,74,148);
+      ctx.beginPath(); ctx.ellipse(cx,cy,74*Math.abs(k),74,0,0,TAU);
+      ctx.fillStyle = k>0?'rgba(5,5,15,0.94)':'#f2f0e4'; ctx.fill(); }
+    else{ ctx.fillRect(cx,cy-74,74,148);
+      ctx.beginPath(); ctx.ellipse(cx,cy,74*Math.abs(k),74,0,0,TAU);
+      ctx.fillStyle = k<0?'rgba(5,5,15,0.94)':'#f2f0e4'; ctx.fill(); }
+    ctx.restore();
+  } else {
+    skySel = Math.round(v)%CONS.length;
+    const con = CONS[skySel];
+    $('moreReadout').textContent = '✨ '+con[0];
+    const at = i => [con[1][i][0]*w, con[1][i][1]*h*0.82+24];
+    ctx.strokeStyle=rgba('#3cd6ff',0.65); ctx.lineWidth=2;
+    con[2].forEach(l=>{ const a=at(l[0]),b=at(l[1]); ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke(); });
+    con[1].forEach((s,i)=>{ const p=at(i); glowOrb(ctx,p[0],p[1],7*(1+0.25*Math.sin(t*3+i*1.7)),'#ffffff','#3cd6ff'); });
+  }
+}
+moreSetup();
+const EXO = [
+ ['Proxima Centauri b','4.246 ly','11.2 din','-39°C','Sabse paas exoplanet, habitable zone'],
+ ['TRAPPIST-1e','39 ly','6.1 din','-22°C','Earth jaisa, paani ki ummeed'],
+ ['Kepler-186f','582 ly','130 din','-65°C','Pehla Earth-size habitable planet'],
+ ['K2-18b','124 ly','33 din','-2°C','Atmosphere mein paani ki bhaap'],
+ ['HD 189733 b','64 ly','2.2 din','925°C','Sheeshe ki baarish wala neela planet'],
+ ['51 Pegasi b','50 ly','4.2 din','1000°C','Pehla mila exoplanet (1995)'],
+ ['TOI 700 d','101 ly','37 din','-4°C','Earth-size, habitable zone'],
+ ['WASP-12b','871 ly','1.1 din','2580°C','Taara ise kha raha hai']];
+function renderExo(){
+  const q = $('exoSearch').value.toLowerCase();
+  $('exoList').innerHTML = EXO.filter(e=>e[0].toLowerCase().includes(q)).map(e =>
+    '<div class="exo"><b>'+e[0]+'</b> <button class="star" data-fav="'+e[0]+'">'+(prefs.favorites.includes(e[0])?'⭐':'☆')+'</button><br>Door: '+e[1]+' • Saal: '+e[2]+' • Temp: '+e[3]+'<br><span style="color:rgba(255,255,255,.55)">'+e[4]+'</span></div>').join('')
+    || '<p>Koi planet nahi mila</p>';
+  document.querySelectorAll('[data-fav]').forEach(b=>b.addEventListener('click',()=>{
+    const n=b.dataset.fav, i=prefs.favorites.indexOf(n);
+    if(i>=0) prefs.favorites.splice(i,1); else { prefs.favorites.push(n); award('favorite'); }
+    savePrefs(); renderExo(); renderFav();
+  }));
+}
+$('exoSearch').addEventListener('input', renderExo); renderExo();
+function renderFav(){ $('favCard').innerHTML = prefs.favorites.length? prefs.favorites.map(f=>'⭐ '+f).join('<br>') : '<p>Abhi koi favorite nahi — exoplanet par ☆ dabao</p>'; }
+renderFav();
+const ACH = {fact:'✨ Fact Finder',supernova:'💥 Star Killer',bigbang:'🌌 Time Traveller',favorite:'⭐ Collector',moon:'🌙 Moon Watcher',calc:'🧮 Calculator Pro'};
+function renderAch(){ $('achCard').innerHTML = Object.entries(ACH).map(([k,v]) =>
+  '<div class="row"><span>'+v+'</span>'+(prefs.achievements.includes(k)?'🏆':'🔒')+'</div>').join(''); }
+renderAch(); award('fact');
+function calc(){
+  const w=+$('calcW').value, d=+$('calcD').value, s=+$('calcS').value;
+  const pl=[['Moon',0.166],['Mars',0.379],['Venus',0.907],['Jupiter',2.528],['Saturn',1.065],['Neptune',1.14]];
+  $('calcOut').innerHTML = pl.map(p=>p[0]+': <b style="color:#3cd6ff">'+(w*p[1]).toFixed(1)+' kg</b>').join(' • ');
+  const g=1/Math.sqrt(1-s*s);
+  $('calcTrip').innerHTML = '🚀 '+d.toFixed(1)+' light-year, '+s.toFixed(2)+'c par: Earth par '+(d/s).toFixed(1)+' saal, ship mein sirf <b style="color:#ffbe3c">'+(d/s/g).toFixed(2)+' saal</b> (γ='+g.toFixed(2)+')';
+  award('calc');
+}
+['calcW','calcD','calcS'].forEach(id=>$(id).addEventListener('input',calc)); calc();
+const SETTINGS = [['hindi','Language / Bhasha','Hinglish ↔ English'],['sound','Sound','Button click awaaz'],
+ ['haptics','Haptics','Touch vibration'],['night','Night Mode','Aankhon ke liye theme'],
+ ['notif','Daily Fact Reminder','Preference save hoti hai; push Play version mein']];
+function renderSettings(){
+  $('settingsCard').innerHTML = SETTINGS.map(([k,t,sub]) =>
+    '<div class="row"><span>'+t+'<small>'+sub+'</small></span><input type="checkbox" data-set="'+k+'" '+(prefs[k]?'checked':'')+' style="width:22px;height:22px;accent-color:#7c6cff"></div>').join('')
+    + '<div class="row"><span>Animation Quality</span><select id="qualitySel" style="background:#1a1a3e;color:#fff;border:none;padding:8px;border-radius:10px">'
+    + [0,1,2].map(q=>'<option value="'+q+'"'+(prefs.quality===q?' selected':'')+'>'+['Low','Medium','High'][q]+'</option>').join('') + '</select></div>';
+  document.querySelectorAll('[data-set]').forEach(cb=>cb.addEventListener('change',()=>{
+    prefs[cb.dataset.set]=cb.checked; savePrefs();
+    document.body.style.filter = prefs.night ? 'sepia(0.45) hue-rotate(-18deg)' : '';
+  }));
+  $('qualitySel').addEventListener('change',e=>{ prefs.quality=+e.target.value; savePrefs(); });
+  document.body.style.filter = prefs.night ? 'sepia(0.45) hue-rotate(-18deg)' : '';
+}
+renderSettings();
+function copyText(txt,msg){ if(navigator.clipboard) navigator.clipboard.writeText(txt); $('panelText').textContent = msg; }
+$('shareBtn').addEventListener('click',()=>copyText('Reality Remote — Universe ka control panel! https://owaisbhat77.github.io/reality-remote/','✅ Share link copy ho gaya — doston ko bhejo!'));
+$('rateBtn').addEventListener('click',()=>copyText('Reality Remote feedback: ','✅ Feedback template copy — Play listing aate hi wahan rate karna, abhi feedback bhejo.'));
+const PANELS = {
+ help:'🌍 Universe: solar system. 🌀 Gravity: drag karke planet phenko. 🕳️ Black Hole: matter khilao. ⏳ Time: speed badhao, ghadi slow dekho. 🧭 Explore + ✨ More: Supernova, Big Bang, Moon, Exoplanets, Sky, Calculators. Sab asli physics hai.',
+ new:'v3 mein naya: 💥 Supernova, 🌌 Big Bang timeline, 🌙 Moon phases + eclipse, 🪐 Exoplanet search + favorites, ✨ Constellations, 🧮 Calculators, ✨ Daily fact, ⚙️ Settings, 🏆 Achievements.',
+ privacy:'Reality Remote koi personal data collect, store ya share nahi karta. Settings/favorites/achievements sirf tumhare device par (localStorage) save hote hain. Koi account ya tracking nahi.',
+ about:'Reality Remote v3.0.0 — Universe ka control panel. Gravity, black hole, relativity, quantum, supernova, Big Bang, moon, exoplanets — sab asli physics, Hinglish mein.'};
+document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>{
+  $('panelText').textContent = PANELS[b.dataset.panel];
+}));
+
+
 /* ---------- main loop ---------- */
 const bootTime = performance.now();
 let lastNow = bootTime;
@@ -990,6 +1194,7 @@ function frame(now){
     else if(activeSeg === 1) drawScale(t);
     else drawDial(t);
   }
+  else if(activeTab === 5) drawMore(t);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
